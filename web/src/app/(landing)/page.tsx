@@ -1,9 +1,9 @@
-import Hero from "@/components/home/hero/hero";
-import Process from "@/components/home/process";
-import Services from "@/components/home/services";
-import FAQ from "@/components/home/faq";
-import Pricing from "@/components/home/pricing";
-import Features from "@/components/home/features";
+import Hero from "@/features/landing/components/hero/hero";
+import Features from "@/features/landing/components/features";
+import Process from "@/features/landing/components/process";
+import Services from "@/features/landing/components/services";
+import Pricing from "@/features/landing/components/pricing";
+import FAQ from "@/features/landing/components/faq";
 
 export default function HomePage() {
   return (

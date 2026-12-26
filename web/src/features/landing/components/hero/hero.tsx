@@ -1,15 +1,15 @@
-import Container from "../../shared/container";
+import Container from "@/components/shared/container";
 import BookingPreview from "./booking-preview";
 import Link from "next/link";
-import { cn } from "cn";
 import { ArrowUpRight, Search } from "lucide-react";
-import { buttonVariants } from "../../ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "cn";
 
 export default function Hero() {
   return (
     <section
       id="overview"
-      className="py-16 lg:pt-0 lg:pb-0 relative isolate overflow-hidden"
+      className="py-16 lg:py-0 relative isolate overflow-hidden"
     >
       {/* Background grid */}
       <div
@@ -20,7 +20,7 @@ export default function Hero() {
         <div className="min-h-screen grid lg:grid-cols-2 gap-8 items-center">
           <div className="w-full">
             <h1 className="text-5xl lg:text-6xl xl:text-6xl 2xl:text-7xl font-semibold tracking-tight leading-tight mb-4">
-              Get discovered. Showcase your work. Grow your business.
+              From showcasing your work to confirming your next booking.
             </h1>
 
             <p className="text-muted-foreground mb-6 leading-relaxed">

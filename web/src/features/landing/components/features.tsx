@@ -1,14 +1,14 @@
-import { cn } from "cn";
-import Container from "../shared/container";
+import Container from "@/components/shared/container";
+import Heading from "@/components/shared/heading";
 import { FEATURES_DATA } from "@/data/features";
-import Heading from "../shared/heading";
+import { cn } from "cn";
 
 export default function Features() {
   return (
     <section id="features" className="py-16">
       <Container>
         <Heading
-          title="Everything you need to get discovered and get booked."
+          title="Less admin. More jobs booked."
           description="Build your professional presence, showcase your services, connect with customers and turn enquiries into confirmed bookings — all in one place."
         />
 
@@ -43,7 +43,7 @@ export default function Features() {
                     {feature.label}
                   </span>
 
-                  <h3 className="mb-4 text-2xl font-semibold tracking-tight">
+                  <h3 className="mb-2 text-2xl font-semibold tracking-tight">
                     {feature.title}
                   </h3>
 

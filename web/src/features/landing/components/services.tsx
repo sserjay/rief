@@ -1,6 +1,6 @@
+import Container from "@/components/shared/container";
+import Heading from "@/components/shared/heading";
 import { SERVICE_FLEXIBILITY, SERVICE_LOCATIONS } from "@/data/services";
-import Container from "../shared/container";
-import Heading from "../shared/heading";
 
 export default function Services() {
   return (

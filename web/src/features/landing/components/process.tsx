@@ -1,6 +1,6 @@
+import Container from "@/components/shared/container";
+import Heading from "@/components/shared/heading";
 import { PROCESS_STEPS } from "@/data/process";
-import Container from "../shared/container";
-import Heading from "../shared/heading";
 
 export default function Process() {
   return (
