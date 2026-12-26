@@ -1,9 +1,9 @@
-import Container from "../shared/container";
-import { Button } from "../ui/button";
-import { Check } from "lucide-react";
-import { cn } from "cn";
 import { PRICING_DATA } from "@/data/pricing";
-import Heading from "../shared/heading";
+import Container from "@/components/shared/container";
+import Heading from "@/components/shared/heading";
+import { cn } from "cn";
+import { Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function Pricing() {
   return (
@@ -11,10 +11,10 @@ export default function Pricing() {
       <Container>
         <Heading
           title="Simple pricing. No hidden fees."
-          description="Everything you need to manage your services, send professional quotes and get more jobs booked. Choose a plan that works for your business."
+          description="Everything you need to manage your services, send professional quotes and get more jobs booked."
         />
 
-        <div className="grid sm:grid-cols-2 w-full gap-8 sm:gap-4 mb-8">
+        <div className="grid sm:grid-cols-3 w-full gap-8 sm:gap-4 mb-8">
           {PRICING_DATA.map((plan) => (
             <div
               key={plan.name}

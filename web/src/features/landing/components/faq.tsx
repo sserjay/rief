@@ -1,12 +1,12 @@
-import { FAQ_DATA } from "@/data/faq";
-import Container from "../shared/container";
+import Container from "@/components/shared/container";
+import Heading from "@/components/shared/heading";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "../ui/accordion";
-import Heading from "../shared/heading";
+} from "@/components/ui/accordion";
+import { FAQ_DATA } from "@/data/faq";
 
 export default function FAQ() {
   return (
