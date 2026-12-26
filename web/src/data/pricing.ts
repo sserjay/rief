@@ -1,0 +1,48 @@
+export const PRICING_DATA = [
+  {
+    id: "free",
+    name: "Free",
+    description:
+      "Everything you need to get discovered and booked. For individuals and businesses starting out.",
+    price: 0,
+    priceLabel: "£0",
+    period: "forever",
+    cta: "Start free",
+    featured: false,
+    features: [
+      "Public profile at rief.com/@you, with shareable link",
+      "Listing on Rief Discover",
+      "Service listings with images and pricing",
+      "Portfolio gallery",
+      "Standard enquiry form with photo uploads",
+      "Enquiry inbox with statuses, search and filters",
+      "Up to 10 active quotes a month",
+      "Shareable quote links that customers can accept or decline",
+      "Bookings created from accepted quotes",
+      "Essential email notifications",
+    ],
+  },
+  {
+    id: "premium",
+    name: "Premium",
+    description:
+      "Spend less time on admin and win more work. Everything in Free, plus:",
+    price: 12,
+    priceLabel: "£12",
+    period: "per month",
+    cta: "Start 7-day Premium trial",
+    featured: true,
+    features: [
+      "Everything in Free",
+      "Unlimited active quotes",
+      "Custom branding on profile and quotes",
+      "Reusable quote templates, discounts and extra charges",
+      "PDF quote downloads",
+      "Quote expiry dates and automatic follow-up reminders",
+      "Booking calendar, calendar sync and recurring bookings",
+      "Customer history and private notes",
+      "Insights on profile views, enquiries and quote acceptance",
+      "Team members with roles and permissions",
+    ],
+  },
+];
