@@ -14,11 +14,11 @@ export const onboardingService = {
     }
 
     const profile = await profileRepository.findProfileByUsername(
-      data.profile.username,
+      data.profile.handle,
     );
 
     if (profile) {
-      throw AppError.conflict("Username already taken");
+      throw AppError.conflict("Handle already taken");
     }
 
     return onboardingRepository.create(userId, data);

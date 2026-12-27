@@ -1,15 +1,9 @@
 import { prisma } from "../../lib/prisma";
 
 export const profileRepository = {
-  findProfileByUsername: (username: string) => {
+  findProfileByUsername: (handle: string) => {
     return prisma.profile.findUnique({
-      where: { username },
-    });
-  },
-
-  findProfileByOrganisationId: (organisationId: string) => {
-    return prisma.profile.findUnique({
-      where: { organisationId },
+      where: { handle },
     });
   },
 };
