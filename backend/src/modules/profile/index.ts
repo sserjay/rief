@@ -1,6 +1,4 @@
-import Elysia, { t } from "elysia";
-import { profileService } from "./service";
-import { updateProfileSchema } from "./schema";
+import Elysia from "elysia";
 import { authGuard } from "../../plugins/auth-guard";
 
 export const profileModule = new Elysia({
@@ -8,16 +6,9 @@ export const profileModule = new Elysia({
   tags: ["Profile"],
 })
   .use(authGuard)
-  .get("/:handle", ({ params: { handle } }) => {
-    return profileService.getPublicProfile(handle);
-  })
-  .patch(
-    "",
-    ({ user, body }) => {
-      return profileService.updateProfile(user.id, body);
-    },
-    {
-      auth: true,
-      body: updateProfileSchema,
-    },
-  );
+
+  // Get public profile
+  .get("/:handle", ({ params: { handle } }) => {}, { auth: true })
+
+  // Update organisation profile (check user's permission)
+  .patch("/:organisationId", () => {}, { auth: true });
