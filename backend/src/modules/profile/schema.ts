@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const profileSchema = z.object({
-  username: z
+  handle: z
     .string()
     .trim()
     .toLowerCase()
@@ -12,7 +12,7 @@ export const profileSchema = z.object({
       "Username can contain lowercase letters, numbers and hyphens",
     ),
 
-  displayName: z.string().trim().min(1, "Display name is required").max(100),
+  name: z.string().trim().min(1, "Display name is required").max(100),
 
   headline: z.string().trim().max(150).optional(),
 

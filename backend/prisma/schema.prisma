@@ -129,10 +129,10 @@ model Profile {
   id             String @id @default(uuid())
   organisationId String @unique @map("organisation_id")
 
-  username    String  @unique
-  displayName String  @map("display_name")
-  headline    String?
-  bio         String?
+  handle   String  @unique
+  name     String
+  headline String?
+  bio      String?
 
   avatarUrl String? @map("avatar_url")
   coverUrl  String? @map("cover_url")
