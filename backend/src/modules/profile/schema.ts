@@ -29,4 +29,7 @@ export const profileSchema = z.object({
   contactPhone: z.string().trim().max(30).optional(),
 });
 
+export const updateProfileSchema = profileSchema.partial();
+
 export type ProfileInput = z.infer<typeof profileSchema>;
+export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;

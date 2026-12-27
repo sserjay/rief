@@ -1,4 +1,5 @@
 import { prisma } from "../../lib/prisma";
+import { UpdateOrganisationInput } from "./schema";
 
 export const organisationRepository = {
   findOrganisationByUserId: (userId: string) => {
@@ -7,6 +8,23 @@ export const organisationRepository = {
       include: {
         profile: true,
       },
+    });
+  },
+  updateOrganisation: (
+    organisationId: string,
+    data: UpdateOrganisationInput,
+  ) => {
+    return prisma.organisation.update({
+      where: { id: organisationId },
+      data,
+      include: {
+        profile: true,
+      },
+    });
+  },
+  deleteOrganisation: (userId: string) => {
+    return prisma.organisation.delete({
+      where: { userId },
     });
   },
 };
