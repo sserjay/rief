@@ -6,6 +6,8 @@ import { errorPlugin } from "./plugins/error";
 
 import { authPlugin } from "./plugins/auth-mount";
 import { onboardingModule } from "./modules/onboarding";
+import { organisationModule } from "./modules/organisation";
+import { profileModule } from "./modules/profile";
 
 const PORT = Number(process.env.PORT) ?? 4000;
 
@@ -21,6 +23,8 @@ const app = new Elysia()
   .use(openApiPlugin)
   .use(authPlugin)
   .use(onboardingModule)
+  .use(organisationModule)
+  .use(profileModule)
   .listen(PORT);
 
 console.log(`Elysia is running at ${app.server?.hostname}:${app.server?.port}`);

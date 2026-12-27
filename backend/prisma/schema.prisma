@@ -12,11 +12,6 @@ enum OrganisationType {
   BUSINESS
 }
 
-enum MembershipRole {
-  ADMIN
-  MEMBER
-}
-
 model User {
   id            String    @id
   name          String
@@ -28,11 +23,7 @@ model User {
   sessions      Session[]
   accounts      Account[]
 
-  // Organisation owned by this user
-  organisation Organisation? @relation("OrganisationOwner")
-
-  // Other organisations this user belongs to
-  memberships Membership[]
+  organisation Organisation?
 
   @@unique([email])
   @@map("user")
@@ -95,34 +86,10 @@ model Organisation {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  // Owner
-  owner User @relation("OrganisationOwner", fields: [userId], references: [id], onDelete: Cascade)
-
-  // Other members
-  memberships Membership[]
-
-  // Public profile
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   profile Profile?
 
   @@map("organisation")
-}
-
-model Membership {
-  id             String @id @default(uuid())
-  userId         String @map("user_id")
-  organisationId String @map("organisation_id")
-
-  role MembershipRole @default(MEMBER)
-
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-
-  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  organisation Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
-
-  @@unique([userId, organisationId])
-  @@index([organisationId])
-  @@map("membership")
 }
 
 model Profile {
