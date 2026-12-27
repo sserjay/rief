@@ -4,6 +4,9 @@ export const organisationRepository = {
   findOrganisationByUserId: (userId: string) => {
     return prisma.organisation.findUnique({
       where: { userId },
+      include: {
+        profile: true,
+      },
     });
   },
 };
