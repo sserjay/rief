@@ -7,6 +7,16 @@ datasource db {
   provider = "postgresql"
 }
 
+enum OrganisationType {
+  PERSONAL
+  BUSINESS
+}
+
+enum MembershipRole {
+  ADMIN
+  MEMBER
+}
+
 model User {
   id            String    @id
   name          String
@@ -17,6 +27,12 @@ model User {
   updatedAt     DateTime  @updatedAt @map("updated_at")
   sessions      Session[]
   accounts      Account[]
+
+  // Organisation owned by this user
+  organisation Organisation? @relation("OrganisationOwner")
+
+  // Other organisations this user belongs to
+  memberships Membership[]
 
   @@unique([email])
   @@map("user")
@@ -68,4 +84,67 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
+}
+
+model Organisation {
+  id     String @id @default(uuid())
+  userId String @unique @map("user_id")
+
+  type OrganisationType
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Owner
+  owner User @relation("OrganisationOwner", fields: [userId], references: [id], onDelete: Cascade)
+
+  // Other members
+  memberships Membership[]
+
+  // Public profile
+  profile Profile?
+
+  @@map("organisation")
+}
+
+model Membership {
+  id             String @id @default(uuid())
+  userId         String @map("user_id")
+  organisationId String @map("organisation_id")
+
+  role MembershipRole @default(MEMBER)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organisation Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, organisationId])
+  @@index([organisationId])
+  @@map("membership")
+}
+
+model Profile {
+  id             String @id @default(uuid())
+  organisationId String @unique @map("organisation_id")
+
+  username    String  @unique
+  displayName String  @map("display_name")
+  headline    String?
+  bio         String?
+
+  avatarUrl String? @map("avatar_url")
+  coverUrl  String? @map("cover_url")
+
+  location     String?
+  contactEmail String? @map("contact_email")
+  contactPhone String? @map("contact_phone")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  organisation Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+
+  @@map("profile")
 }
