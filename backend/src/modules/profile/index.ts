@@ -26,6 +26,11 @@ export const profileModule = new Elysia({
     {
       auth: true,
       body: profileSchema,
+      detail: {
+        summary: "Create profile",
+        description:
+          "Creates a new professional profile for the authenticated user. Used during the onboarding process. Each user can have one profile.",
+      },
     },
   )
 
@@ -37,13 +42,28 @@ export const profileModule = new Elysia({
     },
     {
       auth: true,
+      detail: {
+        summary: "Get current profile",
+        description:
+          "Retrieves the complete profile belonging to the authenticated user. Intended for dashboard and profile management.",
+      },
     },
   )
 
   // Get profile by handle (public use)
-  .get("/:handle", async ({ params: { handle } }) => {
-    return profileService.getPublic(handle);
-  })
+  .get(
+    "/:handle",
+    async ({ params: { handle } }) => {
+      return profileService.getPublic(handle);
+    },
+    {
+      detail: {
+        summary: "Get public profile",
+        description:
+          "Retrieves a publicly accessible professional profile using its unique handle. Does not require authentication.",
+      },
+    },
+  )
 
   // Update profile
   .patch(
@@ -54,6 +74,11 @@ export const profileModule = new Elysia({
     {
       auth: true,
       body: updateProfileSchema,
+      detail: {
+        summary: "Update profile",
+        description:
+          "Updates the authenticated user's profile information, including their handle, name, headline, biography, images, location and contact details.",
+      },
     },
   )
 
@@ -66,6 +91,11 @@ export const profileModule = new Elysia({
     {
       auth: true,
       body: updateProfileTypeSchema,
+      detail: {
+        summary: "Update profile type",
+        description:
+          "Changes the authenticated user's profile type between the supported profile types, such as Personal and Business.",
+      },
     },
   )
 
@@ -77,5 +107,10 @@ export const profileModule = new Elysia({
     },
     {
       auth: true,
+      detail: {
+        summary: "Delete profile",
+        description:
+          "Permanently deletes the authenticated user's profile. This operation cannot be undone.",
+      },
     },
   );

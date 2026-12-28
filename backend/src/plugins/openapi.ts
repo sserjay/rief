@@ -11,12 +11,9 @@ export const openApiPlugin = new Elysia({
       paths: await OpenAPI.getPaths(),
       info: {
         title: "Rief API",
-        version: "1.0.0",
+        version: "1.1.0",
         contact: {
-          name: "Rief Support",
-        },
-        license: {
-          name: "Proprietary",
+          name: "Rief",
         },
       },
     },
