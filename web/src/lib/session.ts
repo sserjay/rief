@@ -1,18 +1,11 @@
 import "server-only";
 
 import { headers } from "next/headers";
-import { api } from "./axios";
+import { redirect } from "next/navigation";
 import { isAxiosError } from "axios";
 
-/**
- * Retrieves the currently authenticated user's session.
- *
- * Reads the request cookies and forwards them to the Better Auth
- * session endpoint.
- *
- * @returns The current session or null if the user is not authenticated.
- * @throws Any unexpected API or server error.
- */
+import { api } from "./axios";
+
 export async function getSession() {
   const requestHeaders = await headers();
 
@@ -25,12 +18,23 @@ export async function getSession() {
 
     return data;
   } catch (error) {
-    // A 401 means the user has no valid session.
     if (isAxiosError(error) && error.response?.status === 401) {
       return null;
     }
 
-    // Re-throw unexpected errors instead of silently ignoring them.
     throw error;
   }
+}
+
+export async function requireGuest() {
+  const data = await getSession();
+
+  if (data?.user) {
+    redirect("/dashboard");
+  }
+
+  return {
+    session: data?.session ?? null,
+    user: data?.user ?? null,
+  };
 }
