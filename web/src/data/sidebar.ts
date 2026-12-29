@@ -4,6 +4,7 @@ import {
   CalendarDays,
   Users,
   Home,
+  Settings,
 } from "lucide-react";
 
 export const SIDEBAR_DATA = [
@@ -31,5 +32,10 @@ export const SIDEBAR_DATA = [
     label: "Bookings",
     href: "/bookings",
     icon: CalendarDays,
+  },
+  {
+    label: "Settings",
+    href: "/settings",
+    icon: Settings,
   },
 ] as const;

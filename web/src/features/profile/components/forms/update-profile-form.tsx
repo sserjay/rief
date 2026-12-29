@@ -1,0 +1,170 @@
+"use client";
+
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+import { Button } from "@/components/ui/button";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
+import { IProfile } from "../../types/profile.type";
+import {
+  UpdateProfileInput,
+  updateProfileSchema,
+} from "../../schemas/profile.schema";
+import { useUpdateProfile } from "../../queries/profile.queries";
+import { toastError, toastSuccess } from "@/lib/toast";
+
+interface Props {
+  profile: IProfile;
+}
+
+export default function UpdateProfileForm({ profile }: Props) {
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isDirty, isValid },
+  } = useForm<UpdateProfileInput>({
+    resolver: zodResolver(updateProfileSchema),
+    mode: "onChange",
+    defaultValues: {
+      name: profile.name,
+      handle: profile.handle,
+      headline: profile.headline ?? "",
+      bio: profile.bio ?? "",
+      avatarUrl: profile.avatarUrl ?? "",
+      coverUrl: profile.coverUrl ?? "",
+      location: profile.location ?? "",
+      contactEmail: profile.contactEmail ?? "",
+      contactPhone: profile.contactPhone ?? "",
+    },
+  });
+
+  const { mutate: updateProfile, isPending } = useUpdateProfile();
+
+  const onSubmit = (data: UpdateProfileInput) => {
+    updateProfile(data, {
+      onSuccess: (updatedProfile) => {
+        reset({
+          name: updatedProfile.name,
+          handle: updatedProfile.handle,
+          headline: updatedProfile.headline ?? "",
+          bio: updatedProfile.bio ?? "",
+          avatarUrl: updatedProfile.avatarUrl ?? "",
+          coverUrl: updatedProfile.coverUrl ?? "",
+          location: updatedProfile.location ?? "",
+          contactEmail: updatedProfile.contactEmail ?? "",
+          contactPhone: updatedProfile.contactPhone ?? "",
+        });
+
+        toastSuccess("Profile details has been updated successfully");
+      },
+      onError: (error) => {
+        toastError("Failed to update profile details", error.message);
+      },
+    });
+  };
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      {/* Basic information */}
+      <div className="grid md:grid-cols-2 gap-4">
+        <Field>
+          <FieldLabel htmlFor="name">Display name</FieldLabel>
+          <Input
+            id="name"
+            placeholder="Enter your display name"
+            {...register("name")}
+          />
+          {errors.name && <FieldError>{errors.name.message}</FieldError>}
+        </Field>
+
+        <Field>
+          <FieldLabel htmlFor="handle">Username</FieldLabel>
+          <Input
+            id="handle"
+            placeholder="Choose a username"
+            {...register("handle")}
+          />
+          {errors.handle && <FieldError>{errors.handle.message}</FieldError>}
+        </Field>
+      </div>
+
+      <Field>
+        <FieldLabel htmlFor="headline">Headline</FieldLabel>
+        <Input
+          id="headline"
+          placeholder="Add a short professional headline"
+          {...register("headline")}
+        />
+        {errors.headline && <FieldError>{errors.headline.message}</FieldError>}
+      </Field>
+
+      <Field>
+        <FieldLabel htmlFor="bio">Bio</FieldLabel>
+        <Textarea
+          id="bio"
+          placeholder="Introduce yourself and describe what you do..."
+          className="h-30 resize-none"
+          {...register("bio")}
+        />
+        {errors.bio && <FieldError>{errors.bio.message}</FieldError>}
+      </Field>
+
+      {/* Contact information */}
+      <Field>
+        <FieldLabel htmlFor="location">Location</FieldLabel>
+        <Input
+          id="location"
+          placeholder="Enter your location"
+          {...register("location")}
+        />
+      </Field>
+
+      <div className="grid md:grid-cols-2 gap-4">
+        <Field>
+          <FieldLabel htmlFor="contactEmail">Contact email</FieldLabel>
+          <Input
+            id="contactEmail"
+            type="email"
+            placeholder="Enter your contact email"
+            {...register("contactEmail")}
+          />
+        </Field>
+
+        <Field>
+          <FieldLabel htmlFor="contactPhone">Contact phone</FieldLabel>
+          <Input
+            id="contactPhone"
+            type="tel"
+            placeholder="Enter your contact phone number"
+            {...register("contactPhone")}
+          />
+        </Field>
+      </div>
+
+      {/* Actions */}
+      <div className="flex justify-end gap-2 border-t pt-4">
+        <Button
+          type="button"
+          size="lg"
+          variant="outline"
+          disabled={!isDirty || isPending}
+          onClick={() => reset()}
+        >
+          Cancel
+        </Button>
+
+        <Button
+          type="submit"
+          size="lg"
+          disabled={!isDirty || !isValid || isPending}
+        >
+          {isPending ? "Saving..." : "Save Changes"}
+        </Button>
+      </div>
+    </form>
+  );
+}
