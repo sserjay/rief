@@ -1,11 +1,16 @@
 import { isAxiosError } from "axios";
 
+interface ApiError {
+  message?: string;
+}
+
 export function getErrorMessage(
   error: unknown,
   fallback = "Something went wrong",
-) {
-  if (isAxiosError<{ message?: string }>(error)) {
+): string {
+  if (isAxiosError<ApiError>(error)) {
     return error.response?.data?.message ?? fallback;
   }
+
   return fallback;
 }

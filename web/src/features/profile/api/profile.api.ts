@@ -1,6 +1,6 @@
 import { api } from "@/lib/axios";
 import { IProfile } from "../types/profile.type";
-import { UpdateProfileInput } from "../schemas/profile.schema";
+import { ProfileInput, UpdateProfileInput } from "../schemas/profile.schema";
 
 export async function getCurrentProfile(): Promise<IProfile> {
   const { data } = await api.get<IProfile>(`/profile/me`);
@@ -10,6 +10,12 @@ export async function getCurrentProfile(): Promise<IProfile> {
 
 export async function getPublicProfile(handle: string): Promise<IProfile> {
   const { data } = await api.get<IProfile>(`/profile/${handle}`);
+
+  return data;
+}
+
+export async function createProfile(body: ProfileInput): Promise<IProfile> {
+  const { data } = await api.post<IProfile>("/profile", body);
 
   return data;
 }
