@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,7 @@ import {
 } from "../../schemas/profile.schema";
 import { useUpdateProfile } from "../../queries/profile.queries";
 import { toastError, toastSuccess } from "@/lib/toast";
+import BusinessImageUpload from "./profile-image-upload";
 
 interface Props {
   profile: IProfile;
@@ -25,6 +26,8 @@ export default function UpdateProfileForm({ profile }: Props) {
     register,
     handleSubmit,
     reset,
+    control,
+    setValue,
     formState: { errors, isDirty, isValid },
   } = useForm<UpdateProfileInput>({
     resolver: zodResolver(updateProfileSchema),
@@ -40,6 +43,16 @@ export default function UpdateProfileForm({ profile }: Props) {
       contactEmail: profile.contactEmail ?? "",
       contactPhone: profile.contactPhone ?? "",
     },
+  });
+
+  const avatarUrl = useWatch({
+    control,
+    name: "avatarUrl",
+  });
+
+  const coverUrl = useWatch({
+    control,
+    name: "coverUrl",
   });
 
   const { mutate: updateProfile, isPending } = useUpdateProfile();
@@ -59,7 +72,7 @@ export default function UpdateProfileForm({ profile }: Props) {
           contactPhone: updatedProfile.contactPhone ?? "",
         });
 
-        toastSuccess("Profile details has been updated successfully");
+        toastSuccess("Profile details successfully updated");
       },
       onError: (error) => {
         toastError("Failed to update profile details", error.message);
@@ -143,6 +156,40 @@ export default function UpdateProfileForm({ profile }: Props) {
             {...register("contactPhone")}
           />
         </Field>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 w-full">
+        <div className="lg:col-span-1">
+          <BusinessImageUpload
+            label="Profile Avatar"
+            description="Square image"
+            imageType="avatarUrl"
+            value={avatarUrl ?? ""}
+            onChange={(url) =>
+              setValue("avatarUrl", url, {
+                shouldDirty: true,
+                shouldValidate: true,
+                shouldTouch: true,
+              })
+            }
+          />
+        </div>
+
+        <div className="lg:col-span-2">
+          <BusinessImageUpload
+            label="Profile Cover"
+            description="Recommended ratio: 3:1"
+            imageType="coverUrl"
+            value={coverUrl ?? ""}
+            onChange={(url) =>
+              setValue("coverUrl", url, {
+                shouldDirty: true,
+                shouldValidate: true,
+                shouldTouch: true,
+              })
+            }
+          />
+        </div>
       </div>
 
       {/* Actions */}

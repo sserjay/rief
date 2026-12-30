@@ -16,15 +16,19 @@ export const profileSchema = z.object({
 
   name: z.string().trim().min(1, "Display name is required").max(100),
 
-  headline: z.string().trim().max(150).optional(),
-  bio: z.string().trim().max(2000).optional(),
+  headline: z.string().trim().max(150).nullable().optional(),
 
-  avatarUrl: z.url().max(2048).optional(),
-  coverUrl: z.url().max(2048).optional(),
+  bio: z.string().trim().max(2000).nullable().optional(),
 
-  location: z.string().trim().max(150).optional(),
-  contactEmail: z.email().trim().max(255).optional(),
-  contactPhone: z.string().trim().max(30).optional(),
+  avatarUrl: z.string().trim().max(2048).nullable().optional(),
+
+  coverUrl: z.string().trim().max(2048).nullable().optional(),
+
+  location: z.string().trim().max(150).nullable().optional(),
+
+  contactEmail: z.email().trim().max(255).nullable().optional(),
+
+  contactPhone: z.string().trim().max(30).nullable().optional(),
 });
 
 // Update profile (excluding type)
@@ -36,5 +40,7 @@ export const updateProfileTypeSchema = z.object({
 });
 
 export type ProfileInput = z.infer<typeof profileSchema>;
+
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;
+
 export type UpdateProfileTypeInput = z.infer<typeof updateProfileTypeSchema>;
