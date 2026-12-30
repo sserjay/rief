@@ -2,11 +2,18 @@
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-import { CreditCard, Palette, ShieldCheck, UserRound } from "lucide-react";
+import {
+  CreditCard,
+  Palette,
+  ShieldCheck,
+  Trash2,
+  UserRound,
+} from "lucide-react";
 import ProfileSettings from "./sections/profile-settings";
 import AppearanceSettings from "./sections/appearance-settings";
 import AccountSettings from "./sections/account-settings";
 import BillingSettings from "./sections/billing-settings";
+import DangerZone from "./sections/danger-zone";
 
 export function SettingsContent() {
   return (
@@ -35,6 +42,14 @@ export function SettingsContent() {
           <Palette className="size-4" />
           Appearance
         </TabsTrigger>
+
+        <TabsTrigger
+          value="danger"
+          className="gap-2 py-3 text-destructive! hover:bg-destructive/10! hover:text-destructive! data-[state=active]:bg-destructive/10! data-[state=active]:text-destructive!"
+        >
+          <Trash2 className="size-4" />
+          Danger Zone
+        </TabsTrigger>
       </TabsList>
 
       <div className="min-w-0">
@@ -52,6 +67,10 @@ export function SettingsContent() {
 
         <TabsContent value="appearance">
           <AppearanceSettings />
+        </TabsContent>
+
+        <TabsContent value="danger">
+          <DangerZone />
         </TabsContent>
       </div>
     </Tabs>
