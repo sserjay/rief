@@ -1,7 +1,7 @@
 "use client";
 
 import Logo from "@/components/shared/logo";
-import { useUser } from "@/features/auth/queries/user.queries";
+import { useUser } from "@/features/user/queries/user.queries";
 
 export default function DashboardHeader() {
   const { data: user } = useUser();

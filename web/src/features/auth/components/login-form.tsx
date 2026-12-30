@@ -5,12 +5,13 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { loginSchema, type LoginInput } from "../schemas/schema";
+import { loginSchema, type LoginInput } from "../schemas/auth.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signIn } from "@/lib/auth-client";
 import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { toastError } from "@/lib/toast";
+import { getErrorMessage } from "@/lib/api-error";
 
 export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -37,7 +38,7 @@ export default function LoginForm() {
       });
 
       if (error) {
-        toastError("Failed to sign in", error.message);
+        toastError("Failed to sign in", getErrorMessage(error));
         return;
       }
 

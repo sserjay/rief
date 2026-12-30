@@ -13,6 +13,7 @@ export const auth = betterAuth({
   },
   user: {
     deleteUser: { enabled: true },
+    changeEmail: { enabled: true, updateEmailWithoutVerification: true },
   },
   trustedOrigins: [String(process.env.FRONTEND_URL)],
   plugins: [openAPI()],

@@ -146,7 +146,7 @@ export default function CreateProfileForm({
               <Input
                 id="name"
                 placeholder={
-                  selectedType === "BUSINESS" ? "Acme Studio" : "Alex Smith"
+                  selectedType === "BUSINESS" ? "Acme Studio" : "John Doe"
                 }
                 aria-invalid={!!errors.name}
                 {...register("name")}

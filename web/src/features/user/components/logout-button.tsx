@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { getErrorMessage } from "@/lib/api-error";
 import { signOut } from "@/lib/auth-client";
 import { toastError } from "@/lib/toast";
 import { useQueryClient } from "@tanstack/react-query";
@@ -23,7 +24,7 @@ export default function LogoutButton() {
       const { error } = await signOut();
 
       if (error) {
-        toastError("Failed to logout");
+        toastError("Failed to logout", getErrorMessage(error));
         return;
       }
 
