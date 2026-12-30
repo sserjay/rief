@@ -16,6 +16,7 @@ import {
 import { useUpdateProfile } from "../../queries/profile.queries";
 import { toastError, toastSuccess } from "@/lib/toast";
 import BusinessImageUpload from "./profile-image-upload";
+import { getErrorMessage } from "@/lib/api-error";
 
 interface Props {
   profile: IProfile;
@@ -75,7 +76,7 @@ export default function UpdateProfileForm({ profile }: Props) {
         toastSuccess("Profile details successfully updated");
       },
       onError: (error) => {
-        toastError("Failed to update profile details", error.message);
+        toastError("Failed to update profile details", getErrorMessage(error));
       },
     });
   };

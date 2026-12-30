@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { uploadBusinessImage } from "@/lib/cloudinary-upload";
 import { toastError, toastSuccess } from "@/lib/toast";
+import { getErrorMessage } from "@/lib/api-error";
 
 interface Props {
   label: string;
@@ -51,8 +52,8 @@ export default function BusinessImageUpload({
 
       onChange(secure_url);
       toastSuccess(`${label} uploaded successfully`);
-    } catch {
-      toastError("Upload failed", "Please try again");
+    } catch (error) {
+      toastError("Upload failed", getErrorMessage(error));
     } finally {
       setIsUploading(false);
     }

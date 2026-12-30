@@ -1,6 +1,14 @@
 import DashboardHeader from "@/widgets/dashboard-header/dashboard-header";
 import Container from "@/components/shared/container";
 import Sidebar from "@/widgets/sidebar/sidebar";
+import { requireProfile } from "@/lib/session";
+import { Suspense } from "react";
+import Loading from "@/components/shared/loader";
+
+async function ProfileGate({ children }: { children: React.ReactNode }) {
+  await requireProfile();
+  return children;
+}
 
 export default function PrivateLayout({
   children,
@@ -21,7 +29,11 @@ export default function PrivateLayout({
         </aside>
 
         <main className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden pt-4 pb-24 md:pb-4">
-          <Container>{children}</Container>
+          <Container>
+            <Suspense fallback={<Loading fullScreen />}>
+              <ProfileGate>{children}</ProfileGate>
+            </Suspense>
+          </Container>
         </main>
       </div>
     </div>

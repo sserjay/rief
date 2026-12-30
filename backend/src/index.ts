@@ -4,6 +4,7 @@ import { Elysia } from "elysia";
 import { openApiPlugin } from "./plugins/openapi";
 import { errorPlugin } from "./plugins/error";
 import { authPlugin } from "./plugins/auth-mount";
+import { cloudinaryPlugin } from "./plugins/cloudinary";
 
 import { profileModule } from "./modules/profile";
 
@@ -20,6 +21,7 @@ const app = new Elysia()
   .use(errorPlugin)
   .use(openApiPlugin)
   .use(authPlugin)
+  .use(cloudinaryPlugin)
   .use(profileModule)
   .listen(PORT);
 

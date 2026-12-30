@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { profileKeys } from "./profile.keys";
 import {
+  createProfile,
   getCurrentProfile,
   getPublicProfile,
   updateProfile,
@@ -18,6 +19,17 @@ export function useGetCurrentProfile() {
   return useQuery({
     queryKey: profileKeys.current(),
     queryFn: getCurrentProfile,
+  });
+}
+
+export function useCreateProfile() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: createProfile,
+    onSuccess: (profile) => {
+      queryClient.setQueryData(profileKeys.current(), profile);
+    },
   });
 }
 

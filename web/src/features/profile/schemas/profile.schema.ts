@@ -26,7 +26,7 @@ export const profileSchema = z.object({
 
   location: z.string().trim().max(150).nullable().optional(),
 
-  contactEmail: z.email().trim().max(255).nullable().optional(),
+  contactEmail: z.email().trim().max(255),
 
   contactPhone: z.string().trim().max(30).nullable().optional(),
 });

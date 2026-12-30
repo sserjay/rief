@@ -81,7 +81,7 @@ model Profile {
   id     String @id @default(uuid())
   userId String @unique @map("user_id")
 
-  type ProfileType
+  type ProfileType @default(PERSONAL)
 
   handle   String  @unique
   name     String
@@ -92,7 +92,7 @@ model Profile {
   coverUrl  String? @map("cover_url")
 
   location     String?
-  contactEmail String? @map("contact_email")
+  contactEmail String  @map("contact_email")
   contactPhone String? @map("contact_phone")
 
   createdAt DateTime @default(now()) @map("created_at")

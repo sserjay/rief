@@ -38,6 +38,12 @@ export const profileService = {
       throw AppError.conflict("Profile already exists");
     }
 
+    const existingHandle = await profileRepository.findByhandle(data.handle);
+
+    if (existingHandle) {
+      throw AppError.conflict("This handle is already taken");
+    }
+
     return profileRepository.create(userId, data);
   },
 
