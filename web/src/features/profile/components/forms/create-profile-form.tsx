@@ -3,12 +3,7 @@
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  BriefcaseBusiness,
-  UserRound,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,27 +14,12 @@ import { profileSchema, type ProfileInput } from "../../schemas/profile.schema";
 import { useCreateProfile } from "../../queries/profile.queries";
 import { toastError, toastSuccess } from "@/lib/toast";
 import { getErrorMessage } from "@/lib/api-error";
+import { PROFILE_TYPES } from "../../data/profile-types";
 
 interface CreateProfileFormProps {
   step: 1 | 2;
   onStepChange: (step: 1 | 2) => void;
 }
-
-const PROFILE_TYPES = [
-  {
-    type: "PERSONAL",
-    title: "Individual",
-    description:
-      "I'm an independent professional offering services to clients.",
-    icon: UserRound,
-  },
-  {
-    type: "BUSINESS",
-    title: "Business",
-    description: "I'm creating a profile for my company or service business.",
-    icon: BriefcaseBusiness,
-  },
-] as const;
 
 export default function CreateProfileForm({
   step,
@@ -104,7 +84,7 @@ export default function CreateProfileForm({
                   setValue("type", type, { shouldValidate: true });
                   onStepChange(2);
                 }}
-                className={`flex min-h-48 flex-col items-start gap-4 rounded-xl border p-5 text-left transition-colors hover:border-primary hover:bg-muted/40 ${
+                className={`flex min-h-48 flex-col items-start gap-4 rounded-xl border p-4 text-left transition-colors hover:border-primary hover:bg-muted/40 ${
                   selectedType === type
                     ? "border-primary bg-primary/5"
                     : "border-border"
@@ -145,8 +125,9 @@ export default function CreateProfileForm({
               </FieldLabel>
               <Input
                 id="name"
+                type="text"
                 placeholder={
-                  selectedType === "BUSINESS" ? "Acme Studio" : "Alex Smith"
+                  selectedType === "BUSINESS" ? "Acme Studio" : "John Doe"
                 }
                 aria-invalid={!!errors.name}
                 {...register("name")}
@@ -159,6 +140,7 @@ export default function CreateProfileForm({
               <div className="relative">
                 <Input
                   id="handle"
+                  type="text"
                   placeholder="your-name"
                   aria-invalid={!!errors.handle}
                   {...register("handle")}
@@ -177,6 +159,7 @@ export default function CreateProfileForm({
               </FieldLabel>
               <Input
                 id="headline"
+                type="text"
                 placeholder="e.g. Freelance photographer in London"
                 aria-invalid={!!errors.headline}
                 {...register("headline")}
@@ -205,6 +188,7 @@ export default function CreateProfileForm({
               </FieldLabel>
               <Input
                 id="location"
+                type="text"
                 placeholder="e.g. London, United Kingdom"
                 aria-invalid={!!errors.location}
                 {...register("location")}

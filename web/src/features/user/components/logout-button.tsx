@@ -1,12 +1,14 @@
 "use client";
 
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
+import { LogOut } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/lib/auth-client";
+import { getErrorMessage } from "@/lib/api-error";
 import { toastError } from "@/lib/toast";
-import { useQueryClient } from "@tanstack/react-query";
-import { LogOutIcon } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
 
 export default function LogoutButton() {
   const router = useRouter();
@@ -23,7 +25,7 @@ export default function LogoutButton() {
       const { error } = await signOut();
 
       if (error) {
-        toastError("Failed to logout");
+        toastError("Failed to sign out", getErrorMessage(error));
         return;
       }
 
@@ -31,8 +33,8 @@ export default function LogoutButton() {
 
       router.replace("/");
       router.refresh();
-    } catch {
-      toastError("Something went wrong. Please try again.");
+    } catch (error) {
+      toastError("Failed to sign out", getErrorMessage(error));
     } finally {
       setIsLoading(false);
     }
@@ -40,12 +42,13 @@ export default function LogoutButton() {
 
   return (
     <Button
+      type="button"
       onClick={handleLogout}
-      variant="destructive"
-      className="w-full justify-start"
+      variant="outline"
+      className="w-full shrink-0 sm:w-fit"
       disabled={isLoading}
     >
-      <LogOutIcon />
+      <LogOut className="size-4" />
       {isLoading ? "Signing out..." : "Sign Out"}
     </Button>
   );

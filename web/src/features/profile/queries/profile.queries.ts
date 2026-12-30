@@ -5,6 +5,7 @@ import {
   getCurrentProfile,
   getPublicProfile,
   updateProfile,
+  updateProfileType,
 } from "../api/profile.api";
 
 export function useGetPublicProfile(handle: string) {
@@ -38,6 +39,19 @@ export function useUpdateProfile() {
 
   return useMutation({
     mutationFn: updateProfile,
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: profileKeys.all,
+      });
+    },
+  });
+}
+
+export function useUpdateProfileType() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: updateProfileType,
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: profileKeys.all,

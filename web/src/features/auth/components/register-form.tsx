@@ -5,12 +5,13 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { registerSchema, type RegisterInput } from "../schemas/schema";
+import { registerSchema, type RegisterInput } from "../schemas/auth.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signUp } from "@/lib/auth-client";
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { toastError } from "@/lib/toast";
+import { getErrorMessage } from "@/lib/api-error";
 
 export default function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -39,7 +40,7 @@ export default function RegisterForm() {
       });
 
       if (error) {
-        toastError("Failed to create account", error.message);
+        toastError("Failed to create account", getErrorMessage(error));
         return;
       }
 

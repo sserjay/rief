@@ -3,11 +3,12 @@ import { cn } from "cn";
 interface Props {
   title: string;
   description?: string;
-  size?: "sm" | "md" | "lg";
+  size?: "xs" | "sm" | "md" | "lg";
   className?: string;
 }
 
 const headingSizes = {
+  xs: "text-lg sm:text-xl lg:text-2xl",
   sm: "text-xl sm:text-2xl lg:text-3xl",
   md: "text-2xl sm:text-3xl lg:text-4xl",
   lg: "text-3xl sm:text-4xl lg:text-5xl",
