@@ -22,10 +22,25 @@ export const profileRepository = {
     });
   },
 
-  findByhandle: (handle: string) => {
+  findByHandle: (handle: string) => {
     return prisma.profile.findUnique({
       where: {
         handle,
+      },
+      include: {
+        services: {
+          where: {
+            isPublic: true,
+          },
+          include: {
+            addOns: true,
+            enquiryQuestions: {
+              orderBy: {
+                position: "asc",
+              },
+            },
+          },
+        },
       },
     });
   },

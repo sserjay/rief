@@ -108,10 +108,9 @@ model Service {
   description String?
 
   pricingModel ServicePricingModel @default(FIXED_PRICE) @map("pricing_model")
-  defaultRate  Decimal             @map("default_rate") @db.Decimal(10, 2)
+  rate  Decimal             @map("default_rate") @db.Decimal(10, 2)
 
-  estimatedDuration     Int?                 @map("estimated_duration")
-  estimatedDurationUnit ServiceDurationUnit? @map("estimated_duration_unit")
+  duration     String?             
 
   isPublic Boolean @default(true) @map("is_public")
 

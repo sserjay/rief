@@ -7,6 +7,7 @@ import { authPlugin } from "./plugins/auth-mount";
 import { cloudinaryPlugin } from "./plugins/cloudinary";
 
 import { profileModule } from "./modules/profile";
+import { serviceModule } from "./modules/service";
 
 const PORT = Number(process.env.PORT) ?? 4000;
 
@@ -23,6 +24,7 @@ const app = new Elysia()
   .use(authPlugin)
   .use(cloudinaryPlugin)
   .use(profileModule)
+  .use(serviceModule)
   .listen(PORT);
 
 console.log(`Elysia is running at ${app.server?.hostname}:${app.server?.port}`);
