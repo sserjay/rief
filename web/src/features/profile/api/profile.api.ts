@@ -1,31 +1,35 @@
 import { api } from "@/lib/axios";
-import { IProfile } from "../types/profile.type";
-import {
-  ProfileInput,
-  UpdateProfileInput,
-  UpdateProfileTypeInput,
-} from "../schemas/profile.schema";
+
+import type {
+  IProfile,
+  IPublicProfile,
+  IProfileInput,
+  IUpdateProfileInput,
+  IUpdateProfileTypeInput,
+} from "../types/profile.type";
 
 export async function getCurrentProfile(): Promise<IProfile> {
-  const { data } = await api.get<IProfile>(`/profile/me`);
+  const { data } = await api.get<IProfile>("/profile/me");
 
   return data;
 }
 
-export async function getPublicProfile(handle: string): Promise<IProfile> {
-  const { data } = await api.get<IProfile>(`/profile/${handle}`);
+export async function getPublicProfile(
+  handle: string,
+): Promise<IPublicProfile> {
+  const { data } = await api.get<IPublicProfile>(`/profile/${handle}`);
 
   return data;
 }
 
-export async function createProfile(body: ProfileInput): Promise<IProfile> {
+export async function createProfile(body: IProfileInput): Promise<IProfile> {
   const { data } = await api.post<IProfile>("/profile", body);
 
   return data;
 }
 
 export async function updateProfile(
-  body: UpdateProfileInput,
+  body: IUpdateProfileInput,
 ): Promise<IProfile> {
   const { data } = await api.patch<IProfile>("/profile", body);
 
@@ -33,7 +37,7 @@ export async function updateProfile(
 }
 
 export async function updateProfileType(
-  body: UpdateProfileTypeInput,
+  body: IUpdateProfileTypeInput,
 ): Promise<IProfile> {
   const { data } = await api.patch<IProfile>("/profile/type", body);
 
