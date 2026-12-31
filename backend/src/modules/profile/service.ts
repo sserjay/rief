@@ -10,7 +10,7 @@ import {
 export const profileService = {
   // Get public profile
   getPublic: async (handle: string) => {
-    const profile = await profileRepository.findByhandle(handle);
+    const profile = await profileRepository.findByHandle(handle);
 
     if (!profile) {
       throw AppError.notFound("Profile not found");
@@ -38,7 +38,7 @@ export const profileService = {
       throw AppError.conflict("Profile already exists");
     }
 
-    const existingHandle = await profileRepository.findByhandle(data.handle);
+    const existingHandle = await profileRepository.findByHandle(data.handle);
 
     if (existingHandle) {
       throw AppError.conflict("This handle is already taken");
@@ -56,7 +56,7 @@ export const profileService = {
     }
 
     if (data.handle && data.handle !== profile.handle) {
-      const existingProfile = await profileRepository.findByhandle(data.handle);
+      const existingProfile = await profileRepository.findByHandle(data.handle);
 
       if (existingProfile) {
         throw AppError.conflict("Handle is already taken");
