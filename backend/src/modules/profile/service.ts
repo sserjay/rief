@@ -80,19 +80,4 @@ export const profileService = {
 
     return profileRepository.updateType(profile.id, data);
   },
-
-  // Delete profile
-  delete: async (userId: string) => {
-    const profile = await profileRepository.findByUserId(userId);
-
-    if (!profile) {
-      throw AppError.notFound("Profile not found");
-    }
-
-    await profileRepository.delete(profile.id);
-
-    return {
-      message: "Profile has been deleted",
-    };
-  },
 };

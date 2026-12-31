@@ -56,12 +56,4 @@ export const profileRepository = {
       data,
     });
   },
-
-  delete: (id: string) => {
-    return prisma.profile.delete({
-      where: {
-        id,
-      },
-    });
-  },
 };

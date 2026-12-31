@@ -97,20 +97,4 @@ export const profileModule = new Elysia({
           "Changes the authenticated user's profile type between the supported profile types, such as Personal and Business.",
       },
     },
-  )
-
-  // Delete profile
-  .delete(
-    "",
-    async ({ user }) => {
-      return profileService.delete(user.id);
-    },
-    {
-      auth: true,
-      detail: {
-        summary: "Delete profile",
-        description:
-          "Permanently deletes the authenticated user's profile. This operation cannot be undone.",
-      },
-    },
   );

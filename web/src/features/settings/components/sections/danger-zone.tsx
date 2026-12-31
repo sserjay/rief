@@ -11,11 +11,7 @@ export default function DangerZone() {
   return (
     <div className="space-y-8">
       <section className="space-y-4">
-        <Heading
-          title="Danger Zone"
-          description="Manage sensitive account actions. Some of these actions cannot be undone."
-          size="xs"
-        />
+        <Heading title="Danger Zone" size="sm" />
 
         <div className="flex flex-col gap-4 rounded-xl border border-destructive/25 bg-destructive/5 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
