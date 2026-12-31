@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -7,8 +8,20 @@ import { cn } from "@/lib/utils";
 import { SIDEBAR_DATA } from "@/data/sidebar";
 
 export default function Sidebar() {
+  return (
+    <Suspense fallback={<SidebarNav pathname="" />}>
+      <ActiveSidebar />
+    </Suspense>
+  );
+}
+
+function ActiveSidebar() {
   const pathname = usePathname();
 
+  return <SidebarNav pathname={pathname} />;
+}
+
+function SidebarNav({ pathname }: { pathname: string }) {
   return (
     <nav className="p-4">
       <ul className="flex items-center justify-around md:block">
