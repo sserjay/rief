@@ -19,8 +19,8 @@ export const SIDEBAR_DATA = [
     icon: BriefcaseBusiness,
   },
   {
-    label: "Inquiries",
-    href: "/inquiries",
+    label: "Enquiries",
+    href: "/enquiries",
     icon: FileText,
   },
   {

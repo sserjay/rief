@@ -9,7 +9,6 @@ import PublicProfileHeader from "./public-profile-header";
 import PublicProfileSidebar from "./public-profile-sidebar";
 import PublicProfileServices from "./public-profile-services";
 import PublicProfileReviews from "./public-profile-reviews";
-import PublicProfileEnquiry from "./public-profile-enquiry";
 import { notFound } from "next/navigation";
 
 interface Props {
@@ -27,17 +26,16 @@ export default function PublicProfileClient({ handle }: Props) {
 
   return (
     <main className="min-h-screen py-8">
-      <Container>
+      <Container className="max-w-7xl">
         <PublicProfileHeader profile={profile} />
 
         <div className="grid gap-4 lg:grid-cols-3">
           <div className="min-w-0 space-y-4 lg:col-span-2">
-            <PublicProfileServices />
+            <PublicProfileServices services={profile.services} />
             <PublicProfileReviews />
           </div>
 
           <aside className="space-y-4">
-            <PublicProfileEnquiry />
             <PublicProfileSidebar
               email={profile.contactEmail ?? ""}
               phone={profile.contactPhone}

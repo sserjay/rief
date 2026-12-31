@@ -19,7 +19,7 @@ export default function PublicProfileHeader({ profile }: Props) {
   const isBusiness = profile.type === "BUSINESS";
 
   return (
-    <section className="mb-8 overflow-hidden rounded-2xl border bg-card shadow-sm">
+    <section className="mb-4 overflow-hidden rounded-2xl border bg-card shadow-sm">
       {/* Banner */}
       <div
         className={`relative h-32 sm:h-64 ${
